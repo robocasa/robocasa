@@ -49,6 +49,22 @@ python robomimic/scripts/config_gen/eval_ckpt.py --ckpt <ckpt-path> --name <expe
 ```
 This will generate a command which you can subsequently run. 
 
+### Troubleshooting rollout startup
+
+If `robomimic.utils.env_utils.get_env_class` raises `code should never reach this point`, check the environment type in the generated evaluation config. For RoboCasa rollouts through robosuite, set the `type` override inside `experiment.env_meta_update_dict` to the JSON number `1` and keep your existing task and camera settings:
+
+```json
+{
+  "experiment": {
+    "env_meta_update_dict": {
+      "type": 1
+    }
+  }
+}
+```
+
+The robomimic `robocasa` branch selects the wrapper from the merged metadata's `type` field. Its identifier for `EnvRobosuite` is the integer `1`. The strings `"robosuite"` and `"1"` fail that lookup, and setting `env_type` leaves the dataset's `type` field in place.
+
 <div class="admonition note">
 <p class="admonition-title">Debugging</p>
 
