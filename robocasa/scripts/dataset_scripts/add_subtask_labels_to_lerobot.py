@@ -192,7 +192,7 @@ def _lr_worker(task):
 def _states_hash(states) -> str:
     """Stable fingerprint of a trajectory's flattened sim states. The LeRobot
     episode states are byte-identical to the matching hdf5 demo's, so this gives
-    a robust 1:1 match across the two surfaces regardless of their ordering."""
+    a match across the two surfaces regardless of their ordering."""
     return hashlib.sha1(
         np.ascontiguousarray(states, dtype=np.float64).tobytes()
     ).hexdigest()
@@ -204,7 +204,7 @@ def labels_from_hdf5(hdf5_path: Path, lerobot: Path, tasks):
     (byte-identical across surfaces), so this is order-independent and carries the
     hdf5's manual overrides for free. Returns
     {ei: (subtask_lang, subtask_name, subtask_stage, subtask_idx, issues, review)}.
-    Raises with guidance to fall back to replay if any episode has no match."""
+    Raises with guidance to fall back to replay if any episode lacks a unique match."""
     def _str_col(g, key):
         return np.array([
             x.decode() if isinstance(x, bytes) else str(x) for x in g[key][()]
@@ -226,7 +226,11 @@ def labels_from_hdf5(hdf5_path: Path, lerobot: Path, tasks):
             idx = np.asarray(g["subtask_idx"][()], dtype=np.int64)
             issues = json.loads(g.attrs.get("subtask_issues", "[]"))
             review = json.loads(g.attrs.get("subtask_review", "[]"))
-            by_hash[_states_hash(g["states"][()])] = (lang, name, stage, idx, issues, review)
+            state_hash = _states_hash(g["states"][()])
+            if state_hash in by_hash:
+                by_hash[state_hash] = None
+            else:
+                by_hash[state_hash] = (lang, name, stage, idx, issues, review)
     out = {}
     for ei, n_rows in tqdm(tasks, desc="copying labels from hdf5"):
         states = load_episode(lerobot / "extras" / f"episode_{ei:06d}")[0]
@@ -235,6 +239,11 @@ def labels_from_hdf5(hdf5_path: Path, lerobot: Path, tasks):
             raise SystemExit(colored(
                 f"episode {ei}: no hdf5 demo with matching states (states not "
                 f"byte-identical). Re-run WITHOUT --from-hdf5 to replay.", "red"))
+        if by_hash[h] is None:
+            raise SystemExit(
+                f"episode {ei}: multiple hdf5 demos have matching states. "
+                "Re-run WITHOUT --from-hdf5 to replay."
+            )
         lang, name, stage, idx, issues, review = by_hash[h]
         if len(lang) != n_rows:
             raise SystemExit(
@@ -295,7 +304,7 @@ def main():
         help="Copy per-frame labels from this already-labeled demo.hdf5 instead "
              "of replaying (episodes matched to demos by states hash). Seconds "
              "instead of minutes, and carries the hdf5's manual overrides "
-             "automatically. Falls back-with-error if states aren't byte-identical.",
+             "automatically. Requires a unique match for each episode.",
     )
     args = p.parse_args()
 
