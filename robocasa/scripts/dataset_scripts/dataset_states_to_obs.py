@@ -156,7 +156,7 @@ def extract_trajectory(
         done = False
         if (done_mode == 1) or (done_mode == 2):
             # done = 1 at end of trajectory
-            done = done or (t == traj_len)
+            done = done or (t == traj_len - 1)
         if (done_mode == 0) or (done_mode == 2):
             # done = 1 when s' is task success state
             done = done or env.is_success()["task"]
