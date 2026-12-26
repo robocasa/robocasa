@@ -125,11 +125,13 @@ class StackCans(Kitchen):
         can1_pos = np.array(self.sim.data.body_xpos[self.obj_body_id[can1.name]])
         can2_pos = np.array(self.sim.data.body_xpos[self.obj_body_id[can2.name]])
 
-        dist = np.linalg.norm(can1_pos[0:1] - can2_pos[0:1])
+        horizontal_dist = np.linalg.norm(can1_pos[:2] - can2_pos[:2])
+        height_diff = abs(can1_pos[2] - can2_pos[2])
 
-        return dist < 0.02 and (
-            (can1_pos[2] + 0.5 > can2_pos[2]) or (can2_pos[2] + 0.5 > can1_pos[2])
-        )
+        # In the human demonstrations, stacked cans are up to 3.2 cm apart
+        # horizontally and 6.3 to 8.7 cm apart in height. Cans on different
+        # shelves can also be aligned, but they are about 36 cm apart.
+        return horizontal_dist < 0.04 and 0.04 < height_diff < 0.12
 
     def _check_success(self):
         c1c2 = self._check_if_can_stacked("can1", "can2")
