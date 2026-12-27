@@ -13,6 +13,21 @@ from robosuite.utils.mjcf_utils import (
 )
 
 
+# Dynamics of a single-lever faucet handle, applied to both of its joints. They replace
+# the values stored in the downloaded sink models (armature 2, frictionloss 1, damping 0.5).
+HANDLE_JOINT_DYNAMICS = dict(
+    # kg m^2, about the inertia of a metal lever (the model's lever weighs only grams)
+    armature="0.0005",
+    # N m, data sheets of 35 mm faucet cartridges give 0.15 to 0.40
+    frictionloss="0.3",
+    # N m s/rad, an estimate: no published value. Keeps friction plus damping within
+    # 0.40 N m up to 2 rad/s (fully open in a quarter of a second)
+    damping="0.05",
+    # firm dry friction: with MuJoCo's default the lever slowly sinks under its own weight
+    solimpfriction="0.9999 0.9999",
+)
+
+
 class Sink(Fixture):
     """
     Sink fixture class. The sink has a handle_joint that can be turned on and off to simulate water flow
@@ -31,6 +46,15 @@ class Sink(Fixture):
         super().__init__(
             xml=xml, name=name, duplicate_collision_geoms=False, *args, **kwargs
         )
+
+        handle_joint_names = [
+            f"{self.naming_prefix}{joint}"
+            for joint in ("handle_joint", "handle_temp_joint")
+        ]
+        for joint in self.worldbody.iter("joint"):
+            if joint.get("name") in handle_joint_names:
+                for attribute, value in HANDLE_JOINT_DYNAMICS.items():
+                    joint.set(attribute, value)
 
     def get_reset_region_names(self):
         return ("basin", "basin_right", "basin_left")
