@@ -115,6 +115,7 @@ class Fixture(MujocoXMLObjectRobocasa):
             duplicate_collision_geoms=duplicate_collision_geoms,
             scale=scale,
         )
+        self._set_knob_physics()
         if pos is not None:
             self.set_pos(pos)
 
@@ -235,6 +236,25 @@ class Fixture(MujocoXMLObjectRobocasa):
 
     def _add_init_elements(self):
         pass
+
+    def _set_knob_physics(self):
+        """
+        Gives every knob a realistic contact friction and inertia. Many of the downloaded
+        models have a friction coefficient of 100 and an armature of up to 1 kg m^2 there.
+        """
+        for body in self.worldbody.iter("body"):
+            for joint in body.findall("joint"):
+                joint_name = joint.get("name", "")[len(self.naming_prefix) :]
+                if "knob" not in joint_name.lower():
+                    continue
+                # same as the knobs of the blenders and stand mixers
+                joint.set("armature", "0.001")
+                # MuJoCo's dry friction is soft in proportion to 1 / inertia: with the default,
+                # a light knob creeps under torques far below its frictionloss
+                joint.set("solimpfriction", "0.9999 0.9999")
+                # use MuJoCo's default, so that the friction of the gripper counts
+                for geom in body.findall("geom"):
+                    geom.attrib.pop("friction", None)
 
     def set_origin(self, origin):
         """
