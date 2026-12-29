@@ -75,6 +75,12 @@ class Toaster(Fixture):
             "sideR_slotR",
         )
 
+    def sample_reset_region(self, min_size=None, *args, **kwargs):
+        # A slice can protrude above an open slot. Only its footprint has to fit.
+        if min_size is not None and len(min_size) == 3:
+            min_size = min_size[:2]
+        return super().sample_reset_region(min_size, *args, **kwargs)
+
     def get_reset_regions(self, env=None, slot_pair=None, side=None, **kwargs):
         """
         Returns the reset regions for the toaster slots.
