@@ -136,39 +136,18 @@ class ClusterUtensilsInDrawer(Kitchen):
             not OU.check_obj_any_counter_contact(self, name) for name in utensil_names
         )
 
-        threshold = 0.1
+        def drawer_x(name):
+            pos = self.sim.data.body_xpos[self.obj_body_id[name]]
+            return OU.get_fixture_to_point_rel_offset(self.drawer, pos)[0]
 
-        drawer_fork_pos = np.array(
-            self.sim.data.body_xpos[self.obj_body_id["drawer_fork"]]
-        )
-        counter_fork_pos = np.array(
-            self.sim.data.body_xpos[self.obj_body_id["counter_fork"]]
-        )
-        drawer_spoon_pos = np.array(
-            self.sim.data.body_xpos[self.obj_body_id["drawer_spoon"]]
-        )
-        counter_spoon_pos = np.array(
-            self.sim.data.body_xpos[self.obj_body_id["counter_spoon"]]
-        )
-
-        drawer_fork_x, drawer_fork_y = OU.transform_global_to_local(
-            drawer_fork_pos[0], drawer_fork_pos[1], -self.drawer.rot
-        )
-        counter_fork_x, counter_fork_y = OU.transform_global_to_local(
-            counter_fork_pos[0], counter_fork_pos[1], -self.drawer.rot
-        )
-        drawer_spoon_x, drawer_spoon_y = OU.transform_global_to_local(
-            drawer_spoon_pos[0], drawer_spoon_pos[1], -self.drawer.rot
-        )
-        counter_spoon_x, counter_spoon_y = OU.transform_global_to_local(
-            counter_spoon_pos[0], counter_spoon_pos[1], -self.drawer.rot
-        )
-
-        fork_x_distance = abs(drawer_fork_x - counter_fork_x)
-        spoon_x_distance = abs(drawer_spoon_x - counter_spoon_x)
-
-        forks_close = fork_x_distance < threshold
-        spoons_close = spoon_x_distance < threshold
+        def clustered_on_side(utensil, side):
+            original = drawer_x(f"drawer_{utensil}")
+            added = drawer_x(f"counter_{utensil}")
+            if side == "left":
+                on_side = original < 0 and added < 0
+            else:
+                on_side = original > 0 and added > 0
+            return on_side and abs(original - added) < 0.1
 
         gripper_far_fork = OU.gripper_obj_far(self, obj_name="counter_fork")
         gripper_far_spoon = OU.gripper_obj_far(self, obj_name="counter_spoon")
@@ -177,7 +156,7 @@ class ClusterUtensilsInDrawer(Kitchen):
         return (
             all_in_drawer
             and all_not_on_counter
-            and forks_close
-            and spoons_close
+            and clustered_on_side("fork", self.fork_side)
+            and clustered_on_side("spoon", self.spoon_side)
             and gripper_far
         )
