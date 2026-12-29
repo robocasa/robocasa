@@ -3,7 +3,27 @@ from termcolor import colored
 import traceback
 
 from robocasa.environments import ALL_KITCHEN_ENVIRONMENTS
+from robocasa.environments.kitchen.composite.toasting_bread.get_toasted_bread import (
+    GetToastedBread,
+)
 from robocasa.utils.env_utils import create_env, run_random_rollouts
+
+
+def test_get_toasted_bread_in_shallow_toaster():
+    env = GetToastedBread(
+        robots="PandaOmron",
+        obj_instance_split="target",
+        layout_and_style_ids=[(7, 7)],
+        seed=0,
+        use_camera_obs=False,
+        has_offscreen_renderer=False,
+    )
+    try:
+        env.reset()
+        assert (env.layout_id, env.style_id) == (7, 7)
+        assert env.toaster.check_slot_contact(env, "obj")
+    finally:
+        env.close()
 
 
 def test_tasks_validity(
