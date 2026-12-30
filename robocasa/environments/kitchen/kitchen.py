@@ -639,6 +639,9 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
             enable_multiccd=True,
             enable_sleeping_islands=False,
         )
+        # the task merges only the bodies and assets of its objects (walls and floors have no equality)
+        for fixtr in self.fixtures.values():
+            self.model.equality.extend(getattr(fixtr, "equality", []))
 
     def _load_model(self, attempt_num=1):
         """
