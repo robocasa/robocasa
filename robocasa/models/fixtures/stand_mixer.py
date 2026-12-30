@@ -1,5 +1,10 @@
-from robocasa.models.fixtures import Fixture
+import xml.etree.ElementTree as ET
+
+import mujoco
 import numpy as np
+from robosuite.utils.mjcf_utils import find_elements
+
+from robocasa.models.fixtures import Fixture
 
 
 class StandMixer(Fixture):
@@ -32,6 +37,27 @@ class StandMixer(Fixture):
             "knob_speed": f"{prefix}knob_speed_joint",
             "head": f"{prefix}head_joint",
         }
+        self._head_lock_name = f"{prefix}head_lock"
+        self._add_head_lock()
+
+    def _add_head_lock(self):
+        """
+        Adds the pin that holds the closed head of a mixer with a push button until the button is pressed.
+        A lever (a hinge, or a slide of several cm) stays where it is put, so mixers with a lever get no pin.
+        """
+        btn = self._joint_names["button_head_lock"]
+        elem = find_elements(self.worldbody, tags="joint", attribs={"name": btn})
+        if elem.get("type") != "slide" or self._joint_infos[btn]["range"][1] > 0.02:
+            return
+        # holds the head joint at 0 when update_state switches it on; with the default solref a robot can tear it loose
+        ET.SubElement(
+            self.equality,
+            "joint",
+            name=self._head_lock_name,
+            joint1=self._joint_names["head"],
+            active="false",
+            solref="0.004 1",
+        )
 
     def _get_joint_prefix(self):
         return f"{self.naming_prefix}"
@@ -71,17 +97,17 @@ class StandMixer(Fixture):
             max=self._head_value,
             joint_names=[jn],
         )
+        self.update_state(env)  # a locked head would be pulled shut again
 
     def update_state(self, env):
         """
         Update the state of the stand mixer
         """
-        # read power button
+        # read the button that releases the head
         btn = self._joint_names["button_head_lock"]
         if btn in env.sim.model.joint_names:
             pos = self.get_joint_state(env, [btn])[btn]
-            if pos > 0.75:
-                self._button_head_lock = True
+            self._button_head_lock = pos > 0.5
 
         # sync positions back into internal values
         mapping = {
@@ -92,6 +118,15 @@ class StandMixer(Fixture):
             jn = self._joint_names[key]
             if jn in env.sim.model.joint_names:
                 setattr(self, attr, self.get_joint_state(env, [jn])[jn])
+
+        # the pin holds the head while it is closed and the button is not pressed
+        lock_id = mujoco.mj_name2id(
+            env.sim.model._model, mujoco.mjtObj.mjOBJ_EQUALITY, self._head_lock_name
+        )
+        if lock_id >= 0:  # models recorded before the pin was added do not have it
+            env.sim.data.eq_active[lock_id] = (
+                self._head_value < 0.01 and not self._button_head_lock
+            )
 
     def check_item_in_bowl(self, env, obj_name, partial_check=False):
         """
