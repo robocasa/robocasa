@@ -187,8 +187,10 @@ def add_groot_specific_metadata(data_dir: str):
     dst_embodiment_path = lerobot_meta_dir / "embodiment.json"
     shutil.copyfile(src_embodiment_path, dst_embodiment_path)
 
-    parquet_paths = glob.glob(
-        str(Path(data_dir) / "lerobot" / "data" / "*" / "episode_*.parquet")
+    parquet_paths = sorted(
+        glob.glob(
+            str(Path(data_dir) / "lerobot" / "data" / "*" / "episode_*.parquet")
+        )
     )
     stats = calculate_dataset_statistics(parquet_paths)
     stats_path = lerobot_meta_dir / "stats.json"

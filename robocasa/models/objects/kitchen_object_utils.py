@@ -114,13 +114,13 @@ class ObjCat:
             if not os.path.exists(cat_path):
                 # skip if the asset path folder does not exist
                 continue
-            for model_name in os.listdir(cat_path):
+            for model_name in sorted(os.listdir(cat_path)):
                 model_dir = os.path.join(cat_path, model_name)
                 if not os.path.isdir(model_dir):
                     continue
                 if self.is_auxiliary_obj:
                     # auxiliary objects live one directory deeper
-                    for sub_name in os.listdir(model_dir):
+                    for sub_name in sorted(os.listdir(model_dir)):
                         sub_dir = os.path.join(model_dir, sub_name)
                         if os.path.isdir(sub_dir) and "model.xml" in os.listdir(
                             sub_dir

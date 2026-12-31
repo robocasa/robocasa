@@ -988,7 +988,7 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
         if not isinstance(base_mjcf_path, str):
             return None
         base_dir = os.path.dirname(base_mjcf_path)
-        for subdir in os.listdir(base_dir):
+        for subdir in sorted(os.listdir(base_dir)):
             subdir_path = os.path.join(base_dir, subdir)
             if os.path.isdir(subdir_path):
                 candidate = os.path.join(subdir_path, "model.xml")
