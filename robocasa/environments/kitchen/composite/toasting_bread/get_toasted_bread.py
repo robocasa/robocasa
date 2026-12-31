@@ -13,8 +13,11 @@ class GetToastedBread(Kitchen):
 
     EXCLUDE_LAYOUTS = Kitchen.DINING_COUNTER_EXCLUDED_LAYOUTS
 
-    def __init__(self, *args, **kwargs):
-        super().__init__(*args, **kwargs)
+    def __init__(self, enable_fixtures=None, *args, **kwargs):
+        enable_fixtures = list(enable_fixtures) if enable_fixtures else []
+        if "toaster" not in enable_fixtures:
+            enable_fixtures.append("toaster")
+        super().__init__(enable_fixtures=enable_fixtures, *args, **kwargs)
 
     def _setup_kitchen_references(self):
         super()._setup_kitchen_references()

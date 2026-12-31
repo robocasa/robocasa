@@ -62,7 +62,7 @@ class CloseBlenderLid(Kitchen):
         enable_fixtures = enable_fixtures or []
         enable_fixtures = list(enable_fixtures) + ["blender"]
 
-        update_fxtr_cfg_dict = update_fxtr_cfg_dict or {}
+        update_fxtr_cfg_dict = dict(update_fxtr_cfg_dict) if update_fxtr_cfg_dict else {}
         update_fxtr_cfg_dict["blender"] = self._BLENDER_PLACEMENT_UPDATE_DICT
         super().__init__(
             enable_fixtures=enable_fixtures,
@@ -79,7 +79,7 @@ class CloseBlenderLid(Kitchen):
 
     def get_ep_meta(self):
         ep_meta = super().get_ep_meta()
-        ep_meta["lang"] = f"Close the lid blender by securely placing the lid on top."
+        ep_meta["lang"] = f"Close the blender by securely placing the lid on top."
         return ep_meta
 
     def _check_success(self):
