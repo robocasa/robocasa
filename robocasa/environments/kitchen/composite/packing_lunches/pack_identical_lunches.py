@@ -143,13 +143,13 @@ class PackIdenticalLunches(Kitchen):
             dict(
                 name="tupperware0",
                 obj_groups="tupperware",
-                object_scale=[2.5, 2.5, 1.25],
+                object_scale=[2.0, 2.0, 1.25],
                 placement=dict(
                     fixture=self.counter,
                     sample_region_kwargs=dict(
                         ref=self.fridge,
                     ),
-                    size=(1.5, 0.5),
+                    size=(1.0, 0.45),
                     pos=(-0.5, -1.0),
                     rotation=(np.pi / 2),
                 ),
@@ -159,14 +159,14 @@ class PackIdenticalLunches(Kitchen):
             dict(
                 name="tupperware1",
                 obj_groups="tupperware",
-                object_scale=[2.5, 2.5, 1.25],
+                object_scale=[2.0, 2.0, 1.25],
                 placement=dict(
                     fixture=self.counter,
                     sample_region_kwargs=dict(
                         ref=self.fridge,
                     ),
                     reuse_region_from="tupperware0",
-                    size=(1.5, 0.5),
+                    size=(1.0, 0.45),
                     pos=(0.5, -1.0),
                     rotation=(np.pi / 2),
                 ),
