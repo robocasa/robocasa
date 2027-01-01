@@ -81,6 +81,10 @@ VISUAL_MESH_PANEL_PATH_REG = {
 }
 
 
+# kg/m^2, fibreboard of 16 to 18 mm
+DOOR_AREAL_DENSITY = 12.6
+
+
 class Cabinet(ProcGenFixture):
     """
     Cabinet class. Procedurally defined with primitive geoms
@@ -234,6 +238,8 @@ class Cabinet(ProcGenFixture):
 
             door_name (str): name of the door
 
+        Returns:
+            ET.Element: body element of the door
         """
         if self.panel_type == "slab" or self.panel_type is None:
             panel_class = SlabCabinetPanel
@@ -277,6 +283,37 @@ class Cabinet(ProcGenFixture):
 
         self.merge_assets(door)
         parent_body.append(door_elem)
+        return door_elem
+
+    def _add_hinged_door(self, w, h, th, pos, parent_body, **kwargs):
+        """
+        Places a door that swings on a hinge. It has the weight of a wooden board and does not collide with the
+        cabinet it hangs on: a real hinge swings the door clear of it, a fixed pivot turns the door's edge into it
+
+        Args:
+            see _add_door
+        """
+        door_elem = self._add_door(w, h, th, pos, parent_body, **kwargs)
+
+        mass = DOOR_AREAL_DENSITY * w * h
+        inertia = (
+            mass / 12 * np.array([th**2 + h**2, w**2 + h**2, w**2 + th**2])
+        )
+        ET.SubElement(
+            door_elem,
+            "inertial",
+            pos=a2s(np.array(pos) - s2a(door_elem.get("pos"))),
+            mass=str(mass),
+            diaginertia=a2s(inertia),
+        )
+
+        for body in parent_body.iter("body"):
+            ET.SubElement(
+                self.contact,
+                "exclude",
+                body1=self._obj.get("name"),
+                body2=body.get("name"),
+            )
 
     def _add_levels(self, num_levels, upper_level_indent=0.005):
         """
@@ -437,6 +474,7 @@ class SingleCabinet(Cabinet):
         else:
             joints["doorhinge"].set("pos", a2s([-x + th, -y, 0]))
             joints["doorhinge"].set("range", a2s([-1.57, 0]))
+            self.actuator.find("general").set("gear", "-1")
 
         # create door
         door_pos = [0, -y + th, 0]
@@ -444,7 +482,7 @@ class SingleCabinet(Cabinet):
         handle_hpos = "right" if self.orientation == "left" else "left"
         handle_vpos = self.panel_config.get("handle_vpos", "bottom")
 
-        self._add_door(
+        self._add_hinged_door(
             w=x * 2,
             h=z * 2,
             th=th * 2,
@@ -580,7 +618,7 @@ class HingeCabinet(Cabinet):
         handle_vpos = self.panel_config.get("handle_vpos", "bottom")
 
         for side in ["left", "right"]:
-            self._add_door(
+            self._add_hinged_door(
                 w=x,
                 h=z * 2,
                 th=th * 2,
