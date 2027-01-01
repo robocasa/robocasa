@@ -21,7 +21,7 @@
         <geom pos="0.20 0 0" size="0.02 0.3 0.3" type="box" mass=".2" material="mat" class="cab" name="right"/>
         <geom pos="-0.20 0 0" size="0.02 0.3 0.3" type="box" mass=".2" material="mat" class="cab" name="left"/>
         <body name="hingedoor" pos="0.20 -0.32 0">
-          <joint axis="0 0 1" name="doorhinge" limited="true" range="0 1.57" damping="2"/>
+          <joint axis="0 0 1" name="doorhinge" limited="true" range="0 1.57" damping="0.3" frictionloss="0.56"/>
           <site rgba="1 0 0 0" size="0.005" pos="0.0 -0.20 0" name="door_p1"/>
           <site rgba="0 1 0 0" size="0.005" pos="0.05 -0.20 0" name="door_p2"/>
           <site rgba="0 0 1 0" size="0.005" pos="0.0 -0.20 0.05" name="door_p3"/>
@@ -31,4 +31,9 @@
       </body>
     </body>
   </worldbody>
+  <!-- closing spring of the hinge: 3.4 N m near shut, falling to 0 at 26 degrees open. Fitted to the force that opens a real
+       cabinet door (Jain et al., "The Complex Structure of Simple Devices", BioRob 2010). gear: the opening direction -->
+  <actuator>
+    <general name="doorspring" joint="doorhinge" gear="1" gainprm="0" biastype="affine" biasprm="-4.67 10.3 0" forcerange="-3.4 0"/>
+  </actuator>
 </mujoco>

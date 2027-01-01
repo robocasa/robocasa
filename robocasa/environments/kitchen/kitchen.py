@@ -639,6 +639,12 @@ class Kitchen(ManipulationEnv, metaclass=KitchenEnvMeta):
             enable_multiccd=True,
             enable_sleeping_islands=False,
         )
+        # the task merges only the bodies and assets of its objects: add the door springs
+        # and the door/carcass contact exclusions of the cabinets
+        for fxtr in self.fixtures.values():
+            if isinstance(fxtr, Cabinet):
+                self.model.actuator.extend(fxtr.actuator)
+                self.model.contact.extend(fxtr.contact)
 
     def _load_model(self, attempt_num=1):
         """
