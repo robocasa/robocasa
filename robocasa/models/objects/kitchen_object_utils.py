@@ -45,7 +45,9 @@ class ObjCat:
 
         solref (tuple): solref values for the object meshes/geoms
 
-        density (float): density of the object meshes/geoms
+        density (float): density of the collision geoms, in kg/m^3. The mass of the object is this times the volume of
+            its collision geoms, which is larger than the volume of the walls for a hollow object (mug, pot): use the
+            mass of a typical real object divided by the volume of the collision geoms.
 
         friction (tuple): friction values for the object meshes/geoms
 
@@ -169,6 +171,7 @@ for (name, kwargs) in OBJ_CATEGORIES.items():
             "is_auxiliary_obj",
             "dishwashable",
             "types",
+            "density",
             "aigen",
             "objaverse",
             "lightwheel",

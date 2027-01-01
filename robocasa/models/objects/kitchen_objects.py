@@ -14,6 +14,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=False,
+        density=850,
         aigen=dict(
             scale=1.0,
         ),
@@ -29,6 +30,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=0.90,
         ),
@@ -47,6 +49,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=600,
         aigen=dict(
             scale=1.2,
         ),
@@ -66,6 +69,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=400,
         aigen=dict(
             scale=1.1,
         ),
@@ -83,6 +87,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=300,
         aigen=dict(
             scale=1.35,
         ),
@@ -100,6 +105,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=950,
         aigen=dict(
             scale=1.10,
         ),
@@ -118,6 +124,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=600,
         aigen=dict(
             scale=[1.25, 1.25, 1.75],
         ),
@@ -136,6 +143,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=[1.25, 1.25, 1.40],
         ),
@@ -152,6 +160,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1200,
         aigen=dict(
             scale=1.30,
         ),
@@ -168,6 +177,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=600,
         aigen=dict(
             scale=1.0,
         ),
@@ -183,6 +193,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.25,
         ),
@@ -196,6 +207,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.30,
         ),
@@ -218,9 +230,11 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         aigen=dict(
+            density=200,
             scale=1.75,
         ),
         objaverse=dict(
+            density=500,
             scale=2.0,
             exclude=[
                 "bowl_21",  # can see through from bottom of bowl
@@ -237,6 +251,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.1,
         ),
@@ -257,6 +272,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=500,
         aigen=dict(
             scale=1.25,
         ),
@@ -279,6 +295,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=300,
         aigen=dict(
             scale=[0.80, 0.80, 1.0],
         ),
@@ -296,6 +313,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=300,
         aigen=dict(
             scale=[0.80, 0.80, 1.0],
             model_folders=["aigen_objs/bread"],
@@ -314,6 +332,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=500,
         aigen=dict(
             scale=1.35,
         ),
@@ -332,6 +351,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=400,
         aigen=dict(
             scale=0.8,
         ),
@@ -350,6 +370,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(),
         objaverse=dict(
             exclude=[
@@ -366,6 +387,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=900,
         aigen=dict(
             scale=1.5,
         ),
@@ -385,6 +407,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.15,
         ),
@@ -403,6 +426,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.25,
         ),
@@ -416,6 +440,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=150,
         aigen=dict(
             scale=1.15,
         ),
@@ -433,6 +458,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1100,
         aigen=dict(
             scale=1.0,
         ),
@@ -467,6 +493,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1250,
         aigen=dict(
             scale=[1.0, 1.0, 1.35],
         ),
@@ -486,6 +513,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=1.35,
         ),
@@ -505,6 +533,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=1.35,
             model_folders=["aigen_objs/condiment"],
@@ -522,6 +551,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=900,
         aigen=dict(
             scale=1.5,
         ),
@@ -540,6 +570,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=350,
         aigen=dict(
             scale=0.90,
         ),
@@ -555,6 +586,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=950,
         aigen=dict(
             scale=1.1,
         ),
@@ -581,6 +613,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=400,
         aigen=dict(
             scale=0.90,
         ),
@@ -600,6 +633,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=700,
         aigen=dict(
             scale=2.0,
         ),
@@ -621,6 +655,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=350,
         aigen=dict(
             scale=1.5,
         ),
@@ -639,6 +674,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=False,
+        density=1050,
         aigen=dict(
             scale=1.15,
         ),
@@ -654,6 +690,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=700,
         aigen=dict(
             scale=1.30,
         ),
@@ -672,6 +709,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=[1.35, 1.35, 2.0],
         ),
@@ -688,12 +726,14 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         aigen=dict(
+            density=1700,
             scale=1.75,
         ),
         objaverse=dict(
+            density=4000,
             exclude=[
                 "fork_2",  # slow loading time
-            ]
+            ],
         ),
     ),
     garlic=dict(
@@ -704,6 +744,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=900,
         aigen=dict(
             scale=1.3,
         ),
@@ -723,6 +764,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=False,
+        density=450,
         aigen=dict(
             scale=1.4,
         ),
@@ -736,6 +778,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1300,
         aigen=dict(
             scale=1.05,
         ),
@@ -751,6 +794,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1200,
         aigen=dict(
             scale=1.5,
         ),
@@ -766,6 +810,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1200,
         objaverse=dict(
             model_folders=["objaverse/jug"],
             scale=1.5,
@@ -785,6 +830,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1100,
         aigen=dict(
             scale=1.35,
         ),
@@ -802,6 +848,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=700,
         objaverse=dict(
             scale=1.35,
             model_folders=["objaverse/kettle"],
@@ -834,6 +881,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=0.90,
         ),
@@ -854,6 +902,7 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         dishwashable=True,
+        density=3000,
         aigen=dict(
             scale=1.35,
         ),
@@ -871,9 +920,11 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         aigen=dict(
+            density=2000,
             scale=1.5,
         ),
         objaverse=dict(
+            density=3500,
             scale=1.10,
         ),
     ),
@@ -885,6 +936,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=950,
         aigen=dict(
             scale=1.1,
         ),
@@ -898,6 +950,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=950,
         objaverse=dict(
             scale=1.0,
         ),
@@ -913,6 +966,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1200,
         aigen=dict(
             model_folders=["aigen_objs/alcohol"],
             scale=1.50,
@@ -933,6 +987,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.0,
         ),
@@ -952,6 +1007,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=1.35,
         ),
@@ -971,9 +1027,11 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         aigen=dict(
+            density=1000,
             scale=1.3,
         ),
         objaverse=dict(
+            density=1500,
             exclude=[
                 "mug_0",  # too dark
             ],
@@ -987,6 +1045,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=600,
         aigen=dict(
             scale=1.35,
         ),
@@ -1007,6 +1066,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=False,
+        density=950,
         aigen=dict(
             scale=1.1,
         ),
@@ -1024,6 +1084,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=950,
         aigen=dict(
             scale=1.05,
         ),
@@ -1044,9 +1105,11 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         aigen=dict(
+            density=550,
             scale=2.25,
         ),
         objaverse=dict(
+            density=1900,
             scale=1.70,
             exclude=[
                 "pan_16",  # causing error. faces of mesh have inconsistent orientation,
@@ -1068,9 +1131,11 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         aigen=dict(
+            density=450,
             scale=2.25,
         ),
         lightwheel=dict(
+            density=700,
             scale=0.80,
             exclude=[
                 "Pot052",  # smaller than other pots
@@ -1089,6 +1154,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.05,
         ),
@@ -1102,6 +1168,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(),
         objaverse=dict(
             exclude=[
@@ -1123,9 +1190,11 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         aigen=dict(
+            density=1000,
             scale=1.65,
         ),
         objaverse=dict(
+            density=2200,
             scale=1.35,
             exclude=[
                 "plate_6",  # causing error: faces of mesh have inconsistent orientation.
@@ -1141,6 +1210,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1050,
         aigen=dict(
             scale=1.10,
         ),
@@ -1158,6 +1228,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=700,
         aigen=dict(
             scale=1.6,
         ),
@@ -1178,9 +1249,11 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         aigen=dict(
+            density=2000,
             scale=1.35,
         ),
         objaverse=dict(
+            density=3000,
             scale=1.15,
         ),
     ),
@@ -1192,6 +1265,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=1.25,
         ),
@@ -1205,6 +1279,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=1.7,
         ),
@@ -1226,6 +1301,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=False,
         freezable=False,
+        density=1500,
         aigen=dict(
             scale=1.30,
         ),
@@ -1261,12 +1337,14 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         aigen=dict(
+            density=2000,
             scale=1.5,
         ),
         objaverse=dict(
+            density=3000,
             exclude=[
                 "spoon_16",  # slow loading time
-            ]
+            ],
         ),
     ),
     spray=dict(
@@ -1277,6 +1355,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=1.75,
         ),
@@ -1295,6 +1374,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=950,
         aigen=dict(
             scale=1.15,
         ),
@@ -1313,6 +1393,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1050,
         aigen=dict(
             scale=[1.0, 1.0, 2.0],
         ),
@@ -1333,6 +1414,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(),
         objaverse=dict(),
     ),
@@ -1344,6 +1426,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=900,
         aigen=dict(),
         objaverse=dict(),
     ),
@@ -1355,6 +1438,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1200,
         aigen=dict(
             scale=1.25,
         ),
@@ -1373,6 +1457,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=False,
+        density=1000,
         aigen=dict(
             scale=1.25,
         ),
@@ -1390,6 +1475,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=600,
         aigen=dict(scale=2.0),
         objaverse=dict(
             scale=1.80,
@@ -1406,6 +1492,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=300,
         aigen=dict(
             scale=1.75,
         ),
@@ -1424,6 +1511,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         aigen=dict(
             scale=1.6,
         ),
@@ -1443,6 +1531,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1250,
         aigen=dict(
             scale=1.9,
         ),
@@ -1461,6 +1550,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1050,
         aigen=dict(
             scale=1.0,
         ),
@@ -1477,9 +1567,11 @@ OBJ_CATEGORIES = dict(
         fridgable=True,
         freezable=True,
         types=("fruit"),
+        density=1000,
         aigen=dict(),
     ),
     lemonade=dict(
+        density=1000,
         aigen=dict(
             scale=1.5,
         ),
@@ -1492,6 +1584,7 @@ OBJ_CATEGORIES = dict(
         types=("drink"),
     ),
     walnut=dict(
+        density=600,
         aigen=dict(
             scale=1.15,
         ),
@@ -1505,9 +1598,11 @@ OBJ_CATEGORIES = dict(
     ),
     cheese_grater=dict(
         aigen=dict(
+            density=170,
             scale=2.15,
         ),
         lightwheel=dict(
+            density=450,
             scale=0.85,
         ),
         graspable=True,
@@ -1519,6 +1614,7 @@ OBJ_CATEGORIES = dict(
         types=("tool"),
     ),
     syrup_bottle=dict(
+        density=1300,
         aigen=dict(
             scale=1.35,
         ),
@@ -1534,6 +1630,7 @@ OBJ_CATEGORIES = dict(
         types=("condiment"),
     ),
     scallops=dict(
+        density=1000,
         aigen=dict(
             scale=1.25,
         ),
@@ -1546,6 +1643,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     candy=dict(
+        density=1300,
         aigen=dict(),
         graspable=True,
         washable=False,
@@ -1556,6 +1654,7 @@ OBJ_CATEGORIES = dict(
         types=("sweets"),
     ),
     whisk=dict(
+        density=600,
         aigen=dict(
             scale=1.8,
         ),
@@ -1571,6 +1670,7 @@ OBJ_CATEGORIES = dict(
         types=("utensil"),
     ),
     pitcher=dict(
+        density=450,
         aigen=dict(
             scale=1.75,
         ),
@@ -1586,6 +1686,7 @@ OBJ_CATEGORIES = dict(
         types=("receptacle"),
     ),
     ice_cream=dict(
+        density=550,
         aigen=dict(
             scale=1.25,
         ),
@@ -1598,6 +1699,7 @@ OBJ_CATEGORIES = dict(
         types=("sweets"),
     ),
     cherry=dict(
+        density=1000,
         aigen=dict(),
         graspable=True,
         washable=True,
@@ -1608,6 +1710,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     peanut_butter=dict(
+        density=1100,
         aigen=dict(
             scale=1.25,
             model_folders=["aigen_objs/peanut_butter_jar"],
@@ -1621,6 +1724,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food"),
     ),
     thermos=dict(
+        density=1000,
         aigen=dict(
             scale=1.75,
         ),
@@ -1633,6 +1737,7 @@ OBJ_CATEGORIES = dict(
         types=("drink"),
     ),
     ham=dict(
+        density=1050,
         aigen=dict(
             scale=1.5,
         ),
@@ -1645,6 +1750,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     dumpling=dict(
+        density=1000,
         aigen=dict(
             scale=1.15,
         ),
@@ -1657,6 +1763,7 @@ OBJ_CATEGORIES = dict(
         types=("meat", "cooked_food"),
     ),
     cabbage=dict(
+        density=700,
         aigen=dict(
             scale=2.0,
         ),
@@ -1669,6 +1776,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     lettuce=dict(
+        density=450,
         aigen=dict(
             scale=2.0,
         ),
@@ -1685,9 +1793,11 @@ OBJ_CATEGORIES = dict(
     ),
     tongs=dict(
         aigen=dict(
+            density=2000,
             scale=1.5,
         ),
         lightwheel=dict(
+            density=1000,
             scale=0.95,
         ),
         graspable=True,
@@ -1699,6 +1809,7 @@ OBJ_CATEGORIES = dict(
         types=("tool"),
     ),
     ginger=dict(
+        density=1000,
         aigen=dict(
             scale=1.35,
         ),
@@ -1726,6 +1837,7 @@ OBJ_CATEGORIES = dict(
         types=("receptacle"),
     ),
     shrimp=dict(
+        density=1000,
         aigen=dict(
             scale=1.15,
         ),
@@ -1741,6 +1853,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     cantaloupe=dict(
+        density=900,
         aigen=dict(
             scale=1.5,
         ),
@@ -1753,6 +1866,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     honey_bottle=dict(
+        density=1400,
         aigen=dict(
             scale=1.10,
         ),
@@ -1768,6 +1882,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food"),
     ),
     grapes=dict(
+        density=900,
         aigen=dict(
             scale=1.5,
         ),
@@ -1780,6 +1895,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     spaghetti_box=dict(
+        density=600,
         aigen=dict(
             scale=1.25,
         ),
@@ -1792,6 +1908,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food"),
     ),
     chili_pepper=dict(
+        density=600,
         aigen=dict(
             scale=1.10,
         ),
@@ -1804,6 +1921,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     celery=dict(
+        density=700,
         aigen=dict(
             scale=2.0,
         ),
@@ -1816,6 +1934,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     burrito=dict(
+        density=900,
         aigen=dict(
             scale=1.35,
         ),
@@ -1828,6 +1947,7 @@ OBJ_CATEGORIES = dict(
         types=("cooked_food"),
     ),
     olive_oil_bottle=dict(
+        density=1100,
         aigen=dict(
             scale=1.5,
         ),
@@ -1840,6 +1960,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food"),
     ),
     kebabs=dict(
+        density=900,
         aigen=dict(
             scale=1.65,
         ),
@@ -1852,6 +1973,7 @@ OBJ_CATEGORIES = dict(
         types=("cooked_food"),
     ),
     bottle_opener=dict(
+        density=2500,
         aigen=dict(),
         graspable=False,
         washable=True,
@@ -1862,6 +1984,7 @@ OBJ_CATEGORIES = dict(
         types=("tool"),
     ),
     chicken_breast=dict(
+        density=1050,
         aigen=dict(
             scale=1.35,
         ),
@@ -1874,6 +1997,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     jello_cup=dict(
+        density=1000,
         aigen=dict(
             scale=1.15,
         ),
@@ -1886,6 +2010,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food"),
     ),
     lobster=dict(
+        density=1000,
         aigen=dict(
             scale=1.15,
         ),
@@ -1898,6 +2023,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     brussel_sprout=dict(
+        density=900,
         aigen=dict(),
         graspable=True,
         washable=True,
@@ -1908,6 +2034,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     sushi=dict(
+        density=1000,
         aigen=dict(
             scale=0.90,
         ),
@@ -1920,6 +2047,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     baking_sheet=dict(
+        density=700,
         aigen=dict(
             scale=1.75,
         ),
@@ -1932,6 +2060,7 @@ OBJ_CATEGORIES = dict(
         types=("receptacle"),
     ),
     wine_glass=dict(
+        density=500,
         aigen=dict(
             scale=1.5,
         ),
@@ -1944,6 +2073,7 @@ OBJ_CATEGORIES = dict(
         types=("receptacle"),
     ),
     asparagus=dict(
+        density=900,
         aigen=dict(
             scale=1.35,
         ),
@@ -1956,6 +2086,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     lamb_chop=dict(
+        density=1050,
         aigen=dict(
             scale=1.15,
         ),
@@ -1968,6 +2099,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     pickle=dict(
+        density=1000,
         aigen=dict(
             scale=1.0,
         ),
@@ -1980,6 +2112,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     bacon=dict(
+        density=1000,
         aigen=dict(
             scale=1.35,
         ),
@@ -1992,6 +2125,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     canola_oil=dict(
+        density=950,
         aigen=dict(
             scale=1.75,
         ),
@@ -2004,6 +2138,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food"),
     ),
     strawberry=dict(
+        density=900,
         aigen=dict(
             scale=0.9,
         ),
@@ -2016,6 +2151,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     watermelon=dict(
+        density=950,
         aigen=dict(
             scale=2.5,
         ),
@@ -2029,9 +2165,11 @@ OBJ_CATEGORIES = dict(
     ),
     pizza_cutter=dict(
         aigen=dict(
+            density=1700,
             scale=1.4,
         ),
         lightwheel=dict(
+            density=600,
             scale=1.0,
         ),
         graspable=True,
@@ -2043,6 +2181,7 @@ OBJ_CATEGORIES = dict(
         types=("tool"),
     ),
     pomegranate=dict(
+        density=950,
         aigen=dict(
             scale=1.25,
         ),
@@ -2055,6 +2194,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     apricot=dict(
+        density=1000,
         aigen=dict(
             scale=0.7,
         ),
@@ -2067,6 +2207,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     beet=dict(
+        density=1050,
         aigen=dict(),
         graspable=True,
         washable=True,
@@ -2077,6 +2218,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     radish=dict(
+        density=950,
         aigen=dict(
             scale=1.0,
         ),
@@ -2089,6 +2231,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     salsa=dict(
+        density=1100,
         aigen=dict(
             scale=1.15,
         ),
@@ -2101,6 +2244,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food"),
     ),
     artichoke=dict(
+        density=700,
         aigen=dict(
             scale=1.35,
         ),
@@ -2113,6 +2257,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     scone=dict(
+        density=450,
         aigen=dict(
             scale=1.35,
         ),
@@ -2125,6 +2270,7 @@ OBJ_CATEGORIES = dict(
         types=("pastry", "bread_food"),
     ),
     hamburger=dict(
+        density=600,
         aigen=dict(
             scale=1.35,
         ),
@@ -2137,6 +2283,7 @@ OBJ_CATEGORIES = dict(
         types=("cooked_food"),
     ),
     raspberry=dict(
+        density=700,
         aigen=dict(
             scale=0.85,
         ),
@@ -2149,6 +2296,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     tacos=dict(
+        density=500,
         aigen=dict(
             scale=1.0,
         ),
@@ -2161,6 +2309,7 @@ OBJ_CATEGORIES = dict(
         types=("cooked_food"),
     ),
     vinegar=dict(
+        density=1100,
         aigen=dict(
             scale=1.4,
         ),
@@ -2173,6 +2322,7 @@ OBJ_CATEGORIES = dict(
         types=("packaged_food", "condiment"),
     ),
     zucchini=dict(
+        density=950,
         aigen=dict(
             scale=1.35,
         ),
@@ -2185,6 +2335,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     pork_loin=dict(
+        density=1050,
         aigen=dict(),
         graspable=True,
         washable=True,
@@ -2195,6 +2346,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     pork_chop=dict(
+        density=1050,
         aigen=dict(
             scale=1.25,
         ),
@@ -2207,6 +2359,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     sausage=dict(
+        density=1000,
         aigen=dict(
             scale=1.45,
         ),
@@ -2219,6 +2372,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     coconut=dict(
+        density=900,
         aigen=dict(
             scale=2.0,
         ),
@@ -2231,6 +2385,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     cauliflower=dict(
+        density=500,
         aigen=dict(
             scale=1.5,
         ),
@@ -2243,6 +2398,7 @@ OBJ_CATEGORIES = dict(
         types=("vegetable"),
     ),
     lollipop=dict(
+        density=1300,
         aigen=dict(),
         graspable=False,
         washable=False,
@@ -2253,6 +2409,7 @@ OBJ_CATEGORIES = dict(
         types=("sweets"),
     ),
     salami=dict(
+        density=1050,
         aigen=dict(
             scale=1.5,
         ),
@@ -2265,6 +2422,7 @@ OBJ_CATEGORIES = dict(
         types=("meat"),
     ),
     butter_stick=dict(
+        density=900,
         aigen=dict(
             scale=1.3,
         ),
@@ -2277,6 +2435,7 @@ OBJ_CATEGORIES = dict(
         types=("dairy"),
     ),
     can_opener=dict(
+        density=2500,
         aigen=dict(
             scale=1.5,
         ),
@@ -2289,6 +2448,7 @@ OBJ_CATEGORIES = dict(
         types=("tool"),
     ),
     tofu=dict(
+        density=1050,
         aigen=dict(),
         graspable=True,
         washable=True,
@@ -2299,6 +2459,7 @@ OBJ_CATEGORIES = dict(
         types=(),
     ),
     pineapple=dict(
+        density=950,
         aigen=dict(
             scale=2.0,
         ),
@@ -2311,6 +2472,7 @@ OBJ_CATEGORIES = dict(
         types=("fruit"),
     ),
     skewers=dict(
+        density=900,
         aigen=dict(
             scale=1.75,
         ),
@@ -2332,6 +2494,7 @@ OBJ_CATEGORIES = dict(
         fridgable=True,
         freezable=False,
         dishwashable=True,
+        density=350,
         lightwheel=dict(
             scale=1.20,
         ),
@@ -2345,6 +2508,7 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         dishwashable=True,
+        density=400,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2357,6 +2521,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=True,
+        density=900,
         lightwheel=dict(
             scale=1.25,
         ),
@@ -2369,6 +2534,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=400,
         lightwheel=dict(
             scale=0.90,
             exclude=[
@@ -2385,6 +2551,7 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         dishwashable=True,
+        density=500,
         lightwheel=dict(
             scale=1.60,
         ),
@@ -2413,6 +2580,7 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         dishwashable=True,
+        density=350,
         lightwheel=dict(
             scale=1.40,
         ),
@@ -2425,6 +2593,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=900,
         lightwheel=dict(
             scale=2.0,
         ),
@@ -2437,6 +2606,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=550,
         lightwheel=dict(
             scale=1.20,
         ),
@@ -2449,6 +2619,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1100,
         lightwheel=dict(
             scale=0.80,
         ),
@@ -2461,6 +2632,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1000,
         lightwheel=dict(
             scale=2.5,
         ),
@@ -2473,6 +2645,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=550,
         lightwheel=dict(
             scale=1.05,
         ),
@@ -2485,6 +2658,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=600,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2497,6 +2671,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=200,
         lightwheel=dict(
             scale=1.15,
         ),
@@ -2509,6 +2684,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=950,
         lightwheel=dict(
             scale=1.15,
         ),
@@ -2521,6 +2697,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1000,
         lightwheel=dict(
             scale=1.25,
         ),
@@ -2533,6 +2710,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=300,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2545,6 +2723,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=550,
         lightwheel=dict(
             scale=1.20,
         ),
@@ -2557,6 +2736,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=550,
         lightwheel=dict(
             scale=0.65,
         ),
@@ -2569,6 +2749,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2581,6 +2762,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         lightwheel=dict(
             scale=[1.15, 1.15, 2.0],
         ),
@@ -2593,6 +2775,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=True,
+        density=1000,
         lightwheel=dict(
             scale=[1.15, 1.15, 1.5],
         ),
@@ -2618,6 +2801,7 @@ OBJ_CATEGORIES = dict(
         fridgable=True,
         freezable=True,
         dishwashable=True,
+        density=600,
         lightwheel=dict(
             scale=0.80,
         ),
@@ -2630,6 +2814,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=1000,
         lightwheel=dict(
             scale=1.2,
         ),
@@ -2654,6 +2839,7 @@ OBJ_CATEGORIES = dict(
         fridgable=True,
         freezable=False,
         dishwashable=True,
+        density=1000,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2666,6 +2852,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=950,
         lightwheel=dict(
             scale=2.0,
         ),
@@ -2678,6 +2865,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=200,
         lightwheel=dict(
             scale=0.90,
         ),
@@ -2690,6 +2878,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1000,
         lightwheel=dict(
             scale=1.05,
         ),
@@ -2702,6 +2891,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=450,
         lightwheel=dict(
             scale=1.1,
         ),
@@ -2715,6 +2905,7 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         dishwashable=True,
+        density=600,
         lightwheel=dict(
             scale=0.9,
         ),
@@ -2740,6 +2931,7 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         objaverse=dict(
+            density=1500,
             model_folders=["objaverse/pan"],
             scale=1.70,
             exclude=list(
@@ -2748,6 +2940,7 @@ OBJ_CATEGORIES = dict(
             ),
         ),
         lightwheel=dict(
+            density=450,
             scale=0.92,
         ),
     ),
@@ -2761,6 +2954,7 @@ OBJ_CATEGORIES = dict(
         freezable=False,
         dishwashable=True,
         auxiliary_obj="saucepan_lid",
+        density=450,
         lightwheel=dict(
             model_folders=["lightwheel/saucepan"],
             scale=1.0,
@@ -2775,6 +2969,7 @@ OBJ_CATEGORIES = dict(
         fridgable=False,
         freezable=False,
         dishwashable=True,
+        density=900,
         lightwheel=dict(
             model_folders=["lightwheel/saucepan"],
             is_auxiliary_obj=True,
@@ -2789,6 +2984,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=False,
         freezable=False,
+        density=600,
         lightwheel=dict(
             scale=0.95,
         ),
@@ -2801,6 +2997,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=False,
         freezable=False,
+        density=400,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2813,6 +3010,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=600,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2825,6 +3023,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=600,
         lightwheel=dict(
             scale=1.05,
         ),
@@ -2837,6 +3036,7 @@ OBJ_CATEGORIES = dict(
         cookable=True,
         fridgable=True,
         freezable=True,
+        density=900,
         lightwheel=dict(
             scale=0.60,
         ),
@@ -2849,6 +3049,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1000,
         lightwheel=dict(
             scale=1.0,
         ),
@@ -2861,6 +3062,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=1000,
         lightwheel=dict(
             scale=1.05,
         ),
@@ -2885,6 +3087,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=False,
         freezable=False,
+        density=300,
         lightwheel=dict(
             scale=0.80,
             exclude=[
@@ -2901,6 +3104,7 @@ OBJ_CATEGORIES = dict(
         cookable=False,
         fridgable=True,
         freezable=False,
+        density=1000,
         lightwheel=dict(
             scale=0.85,
             # Exclude: 015, 025, 021 (dont have handles)

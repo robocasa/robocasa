@@ -369,7 +369,10 @@ class MJCFObject(MujocoXMLObjectRobocasa):
         for i, (parent, element) in enumerate(geom_pairs):
             element.set("solref", array_to_string(self.solref))
             element.set("solimp", array_to_string(self.solimp))
-            element.set("density", str(self.density))
+            # Only collision geoms carry mass. The live model ignores the others (inertiagrouprange), but an XML saved by
+            # MuJoCo does not keep that setting. Not 0: MuJoCo does not load a moving body whose geoms have no mass.
+            is_collision = element.get("group") == "0"
+            element.set("density", str(self.density) if is_collision else "1e-6")
             element.set("friction", array_to_string(self.friction))
             if self.margin is not None:
                 element.set("margin", str(self.margin))
